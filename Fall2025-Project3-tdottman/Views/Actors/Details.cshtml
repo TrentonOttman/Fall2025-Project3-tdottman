@@ -1,0 +1,75 @@
+﻿@model Fall2025_Project3_tdottman.Models.ViewModels.ActorDetailsViewModel
+
+@{
+    ViewData["Title"] = "Actor Details";
+}
+
+<h1>Actor Details</h1>
+
+<div>
+    <div class="actor-details-card">
+        <div class="details-photo">
+            @if (Model.Actor.Photo != null)
+            {
+                <img src="@Url.Action("Photo", "Actors", new { Model.Actor.Id })" alt="@Model.Actor.Name" />
+            }
+        </div>
+        <div class="details-info">
+            <h3>@Model.Actor.Name</h3>
+            <dl>
+                <dt>Gender</dt>
+                <dd>@Model.Actor.Gender</dd>
+
+                <dt>Age</dt>
+                <dd>@Model.Actor.Age</dd>
+
+                <dt>IMDB Link</dt>
+                <dd><a href="@Model.Actor.IMDB_Link" target="_blank">View on IMDB</a></dd>
+            </dl>
+        </div>
+    </div>
+    <h3>Movies Starring @Model.Actor.Name</h3>
+    @if (Model.Movies.Any())
+    {
+        <div class="related-movies-list">
+            @foreach (var movie in Model.Movies)
+            {
+                <div class="related-item">
+                    <a asp-controller="Movies" asp-action="Details" asp-route-id="@movie.Id">
+                        @movie.Title
+                    </a>
+                    <span class="item-meta">(@movie.Year)</span>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>This actor is not in any movies yet.</p>
+    }
+    <div class="sentiment-heading">
+        <h3>Average Sentiment: @Model.SentimentDescription (@Model.AverageSentiment.ToString("F2"))</h3>
+    </div>
+    <h3>AI Generated Tweets</h3>
+    <table class="table" data-table>
+        <thead>
+            <tr>
+                <th>Tweet</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tweet in Model.Tweets)
+            {
+                <tr>
+                    <td>@tweet.Tweet</td>
+                    <td>@tweet.SentimentLabel (@tweet.SentimentScore.ToString("F2"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Actor.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-primary">Back to Actors</a>
+</div>

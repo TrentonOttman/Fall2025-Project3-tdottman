@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4 mb-4">Welcome to Trenton's Actor-Movie DB</h1>
+    <p class="lead mb-5">
+        Explore movies, discover actors, and read AI generated reviews with sentiment analysis.
+    </p>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 text-center">
+        <div class="card p-4 h-100">
+            <h3>Actors</h3>
+            <p>Discover actors with photos and AI-generated social media sentiment.</p>
+            <a asp-controller="Actors" asp-action="Index" class="btn btn-primary mt-auto">View Actors</a>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card p-4 h-100">
+            <h3>Movies</h3>
+            <p>Browse the collection of movies with posters, genres, and AI generated reviews.</p>
+            <a asp-controller="Movies" asp-action="Index" class="btn btn-primary mt-auto">View Movies</a>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card p-4 h-100">
+            <h3>Actor-Movies</h3>
+            <p>See which actors star in which movies and manage their relationships.</p>
+            <a asp-controller="ActorMovies" asp-action="Index" class="btn btn-primary mt-auto">View Relationships</a>
+        </div>
+    </div>
+</div>
+
+<div class="text-center">
+    <h2 class="mb-4">Powered by AI</h2>
+    <p>This site uses Azure OpenAI to generate movie reviews and actor tweets, with VaderSharp2 sentiment analysis to gauge public opinion.</p>
+</div>

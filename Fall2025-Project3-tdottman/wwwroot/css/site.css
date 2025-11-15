@@ -1,0 +1,265 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    background: linear-gradient(45deg, #6ea8fe, #9ec5fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 600;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+h1 {
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+}
+
+.btn-danger {
+    margin-bottom: 1.5rem;
+    margin-right: 1rem;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+}
+
+.dataTables_wrapper {
+    padding: 1rem;
+    background-color: #2d2d2d;
+    border-radius: 8px;
+}
+
+table.dataTable thead th {
+    background-color: #1a1a1a;
+    border-bottom: 2px solid #6ea8fe;
+    padding: 1rem;
+    font-weight: 600;
+}
+
+table.dataTable tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+table.dataTable tbody tr:hover {
+    background-color: #3d3d3d !important;
+}
+
+table.dataTable tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+table img {
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+table a {
+    margin-right: 0.5rem;
+    text-decoration: none;
+}
+
+table a:hover {
+    text-decoration: underline;
+}
+
+.dataTables_filter input,
+.dataTables_length select {
+    background-color: #3d3d3d;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    padding: 0.4rem;
+    border-radius: 4px;
+}
+
+.dataTables_info {
+    color: #aaa;
+}
+
+.paginate_button {
+    padding: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-control {
+    background-color: #2d2d2d;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    padding: 0.75rem;
+    border-radius: 6px;
+}
+
+.form-control:focus {
+    background-color: #3d3d3d;
+    border-color: #6ea8fe;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 0.2rem rgba(110, 168, 254, 0.25);
+}
+
+.control-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: #e0e0e0;
+}
+
+.row > .col-md-4 {
+    max-width: 600px;
+}
+
+.current-photo-preview {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.current-photo-preview img {
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    max-width: 200px;
+}
+
+.sentiment-heading {
+    background: linear-gradient(135deg, #2d2d2d, #3d3d3d);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.actor-details-card,
+.movie-details-card {
+    display: flex;
+    gap: 2rem;
+    background-color: #2d2d2d;
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.details-photo {
+    flex-shrink: 0;
+}
+
+.details-photo img {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    max-width: 250px;
+    height: auto;
+}
+
+.details-info {
+    flex-grow: 1;
+}
+
+.details-info h4 {
+    margin-bottom: 1.5rem;
+    color: #6ea8fe;
+}
+
+.details-info dl {
+    margin: 0;
+}
+
+.details-info dt {
+    font-weight: 600;
+    color: #aaa;
+    margin-top: 1rem;
+}
+
+.details-info dd {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.related-movies-list,
+.related-actors-list {
+    background-color: #2d2d2d;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.related-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #444;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.related-item:last-child {
+    border-bottom: none;
+}
+
+.related-item a {
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.related-item a:hover {
+    color: #9ec5fe;
+}
+
+.item-meta {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.details-poster {
+    flex-shrink: 0;
+}
+
+.details-poster img {
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    max-width: 250px;
+    height: auto;
+}

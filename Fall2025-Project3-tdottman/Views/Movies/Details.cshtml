@@ -1,0 +1,75 @@
+﻿@model Fall2025_Project3_tdottman.Models.ViewModels.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h1>Movie Details</h1>
+
+<div>
+    <div class="movie-details-card">
+        <div class="details-poster">
+            @if (Model.Movie.Poster != null)
+            {
+                <img src="@Url.Action("Poster", "Movies", new { Model.Movie.Id })" alt="@Model.Movie.Title" />
+            }
+        </div>
+        <div class="details-info">
+            <h3>@Model.Movie.Title</h3>
+            <dl>
+                <dt>Genre</dt>
+                <dd>@Model.Movie.Genre</dd>
+
+                <dt>Year</dt>
+                <dd>@Model.Movie.Year</dd>
+
+                <dt>IMDB Link</dt>
+                <dd><a href="@Model.Movie.IMDB_Link" target="_blank">View on IMDB</a></dd>
+            </dl>
+        </div>
+    </div>
+    <h3>Actors in @Model.Movie.Title</h3>
+    @if (Model.Actors.Any())
+    {
+        <div class="related-actors-list">
+            @foreach (var actor in Model.Actors)
+            {
+                <div class="related-item">
+                    <a asp-controller="Actors" asp-action="Details" asp-route-id="@actor.Id">
+                        @actor.Name
+                    </a>
+                    <span class="item-meta">@actor.Gender</span>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>This movie does not have any actors yet.</p>
+    }
+    <div class="sentiment-heading">
+        <h3>Average Sentiment: @Model.SentimentDescription (@Model.AverageSentiment.ToString("F2"))</h3>
+    </div>
+    <h3>AI Generated Reviews</h3>
+    <table class="table" data-table>
+        <thead>
+            <tr>
+                <th>Review</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in Model.Reviews)
+            {
+                <tr>
+                    <td>@review.Review</td>
+                    <td>@review.SentimentLabel (@review.SentimentScore.ToString("F2"))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Movie.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-primary">Back to Movies</a>
+</div>
